@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="dashboard">
+
+
+<h1>
+Dashboard Saya
+</h1>
+
+<div class="welcome-card">
+
+    <h2>
+        Halo, {{ user.username }} 👋
+    </h2>
+
+    <p>
+        Berikut riwayat transaksi kamu di Toko Digital.
+    </p>
+
+</div>
+
+
+{% if orders %}
+
+
+{% for order in orders %}
+
+<div class="order-card">
+
+    <img 
+    src="{{ url_for('static', filename='images/' + order.image) }}"
+    class="order-image">
+
+    <div class="order-info">
+
+        <h3>
+            {{ order.name }}
+        </h3>
+
+        <p>
+            Harga:
+            <b>
+            Rp {{ "{:,}".format(order.price) }}
+            </b>
+        </p>
+
+
+        <span class="status {{ order.status }}">
+    {{ order.status }}
+</span>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+
+
+{% else %}
+
+<p>
+Belum ada transaksi.
+</p>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+{% endblock %}

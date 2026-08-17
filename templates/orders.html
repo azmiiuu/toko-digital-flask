@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Riwayat Pesanan</title>
+</head>
+
+<body>
+
+<h1>Riwayat Pesanan</h1>
+
+
+{% if orders %}
+
+    {% for order in orders %}
+
+    <div style="
+        border:1px solid #ddd;
+        padding:20px;
+        margin:15px;
+    ">
+
+        <h2>
+            {{ order.name }}
+        </h2>
+
+        <p>
+            Harga:
+            Rp {{ "{:,.0f}".format(order.price) }}
+        </p>
+
+        <p>
+            Status:
+            {{ order.status }}
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+
+{% else %}
+
+<p>
+Belum ada pesanan.
+</p>
+
+{% endif %}
+
+
+</body>
+
+</html>

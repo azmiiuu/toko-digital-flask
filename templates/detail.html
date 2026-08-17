@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Detail Produk
+{% endblock %}
+
+
+{% block content %}
+
+<div class="detail-container">
+
+
+    <img 
+    src="{{ url_for('static', filename='images/' + product.image) }}"
+    class="detail-image">
+
+
+    <div class="detail-info">
+
+        <p class="category">
+            {{ product.category }}
+        </p>
+
+
+        <h1>
+            {{ product.name }}
+        </h1>
+
+
+        <p>
+            {{ product.description }}
+        </p>
+
+
+        <h2>
+            Rp {{ "{:,}".format(product.price) }}
+        </h2>
+
+
+        {% if session.get("user_id") %}
+
+        <a href="{{ url_for('add_cart', product_id=product.id) }}">
+
+        <button class="buy-button">
+           Tambah ke Keranjang
+        </button>
+
+        </a>
+
+
+        {% else %}
+
+        <a href="{{ url_for('login') }}"
+        class="buy-button">
+            Login untuk membeli
+        </a>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

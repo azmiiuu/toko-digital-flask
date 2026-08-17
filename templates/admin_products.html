@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Produk</title>
+</head>
+
+<body>
+
+<h1>Daftar Produk</h1>
+
+<a href="{{ url_for('add_product') }}">
+<button>
++ Tambah Produk
+</button>
+</a>
+
+
+{% for product in products %}
+
+<div style="
+    border:1px solid #ddd;
+    padding:20px;
+    margin:15px;
+">
+
+<img src="{{ url_for('static', filename='images/' + product[5]) }}" width="150">
+
+
+<h3>
+{{ product.name }}
+</h3>
+
+
+<p>
+Kategori:
+{{ product.category }}
+</p>
+
+
+<p>
+Harga:
+Rp {{ "{:,.0f}".format(product.price) }}
+</p>
+
+
+<p>
+{{ product.description }}
+</p>
+
+
+<a href="{{ url_for('edit_product', id=product.id) }}">
+<button>
+Edit
+</button>
+</a>
+
+<a href="{{ url_for('delete_product', id=product.id) }}"
+   onclick="return confirm('Yakin ingin menghapus produk ini?')">
+
+    <button>
+        Hapus
+    </button>
+
+</a>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</body>
+</html>

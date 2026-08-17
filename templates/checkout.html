@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Checkout</title>
+</head>
+
+
+<body>
+
+<h1>
+Checkout
+</h1>
+
+
+{% for product in products %}
+
+<div>
+
+<h3>
+{{ product.name }}
+</h3>
+
+<p>
+Rp {{ "{:,.0f}".format(product.price) }}
+</p>
+
+</div>
+
+
+{% endfor %}
+
+
+<h2>
+Total:
+Rp {{ "{:,.0f}".format(total) }}
+</h2>
+
+
+<form method="POST" action="{{ url_for('pay') }}">
+
+<button>
+Bayar Sekarang
+</button>
+
+</form>
+
+</body>
+
+</html>

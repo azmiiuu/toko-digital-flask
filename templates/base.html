@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Toko Digital
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🛒 Toko Digital
+    </div>
+
+
+    <div class="nav-menu">
+
+        <a href="{{ url_for('index') }}">
+            Home
+        </a>
+
+
+        {% if session.get("user_id") %}
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+
+        {% else %}
+
+
+        <a href="{{ url_for('login') }}">
+            Login
+        </a>
+
+        <a class="register-btn" href="{{ url_for('register') }}">
+            Daftar
+        </a>
+
+
+        {% endif %}
+
+
+    </div>
+
+</nav>
+
+
+<main>
+
+{% with messages = get_flashed_messages() %}
+
+    {% for message in messages %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endwith %}
+
+
+{% block content %}
+
+{% endblock %}
+
+</main>
+
+</body>
+
+</html>

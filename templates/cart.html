@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Keranjang Belanja</title>
+</head>
+
+<body>
+
+<h1>Keranjang Belanja</h1>
+
+
+{% if products %}
+
+{% for product in products %}
+
+<div style="
+border:1px solid #ddd;
+padding:20px;
+margin:15px;
+width:300px;
+">
+
+<img src="{{ url_for('static', filename='images/' + product.image) }}"
+width="200">
+
+
+<h3>
+{{ product.name }}
+</h3>
+
+
+<p>
+{{ product.description }}
+</p>
+
+
+<h3>
+Rp {{ "{:,.0f}".format(product.price) }}
+</h3>
+
+
+</div>
+
+{% endfor %}
+
+<br>
+
+<a href="{{ url_for('checkout') }}">
+    <button>
+        Checkout
+    </button>
+</a>
+
+
+{% else %}
+
+<h3>
+Keranjang masih kosong
+</h3>
+
+
+{% endif %}
+
+
+</body>
+
+</html>
