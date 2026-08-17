@@ -14,6 +14,9 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
 
+with app.app_context():
+    db.create_all()
+
 # Ganti dengan teks acak yang panjang sebelum website dipakai online
 app.secret_key = "GANTI_DENGAN_SECRET_KEY_RAHASIA"
 
