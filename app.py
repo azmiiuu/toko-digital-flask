@@ -7,16 +7,6 @@ app = Flask(__name__)
 
 app.secret_key = "rahasia_toko_digital"
 
-from database import db
-
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///toko.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
-db.init_app(app)
-
-with app.app_context():
-    db.create_all()
-
 # Ganti dengan teks acak yang panjang sebelum website dipakai online
 app.secret_key = "GANTI_DENGAN_SECRET_KEY_RAHASIA"
 
@@ -104,6 +94,7 @@ def init_db():
     conn.commit()
     conn.close()
 
+    init_db()
 
 @app.route("/")
 def index():
@@ -625,10 +616,9 @@ def logout():
 
     return redirect(url_for("index"))
 
+    init_db()
 
 if __name__ == "__main__":
-
-    init_db()
 
     print("==============================")
     print("TOKO DIGITAL")
