@@ -10,8 +10,9 @@ app.secret_key = "rahasia_toko_digital"
 # Ganti dengan teks acak yang panjang sebelum website dipakai online
 app.secret_key = "GANTI_DENGAN_SECRET_KEY_RAHASIA"
 
+import os
 
-DATABASE = "database.db"
+DATABASE = os.path.join(os.path.dirname(__file__), "database.db")
 
 
 def get_db():
